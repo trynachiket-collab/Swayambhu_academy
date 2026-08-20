@@ -10,7 +10,7 @@
    Allowed Origins (or use "*" for testing), otherwise the
    browser will block the fetch() call below.
    ============================================================ */
-const WEBHOOK_URL = "https://nachiketselfwork.app.n8n.cloud/webhook-test/8d6a2d17-477a-4ee0-8f3c-b12dee022b21";
+const WEBHOOK_URL = "https://nachiketselfwork.app.n8n.cloud/webhook/8d6a2d17-477a-4ee0-8f3c-b12dee022b21";
 
 /**
  * Posts a JSON payload to the n8n webhook and returns the parsed
