@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Record — Swayamnbhu Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <div class="brand-mark">SA</div>
+    <div>
+      <div class="brand-name">Swayambhu Academy</div>
+      <div class="brand-sub">Internal Records Portal</div>
+    </div>
+  </a>
+  <a class="back-link" href="index.html">&larr; All record types</a>
+</header>
+
+<main class="wrap" style="max-width:820px;">
+  <div class="form-head">
+    <p class="eyebrow">Employee record</p>
+    <h1>Add an employee</h1>
+    <p>For new teachers or software developers joining the team. This creates their payroll record and their next salary receipt will use these details.</p>
+  </div>
+  <span class="record-id-tag" id="refTag"></span>
+
+  <form id="employeeForm" novalidate>
+
+    <fieldset>
+      <legend>Personal details</legend>
+      <div class="field-grid">
+        <div class="field span-2" data-rules="required">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" required>
+          <span class="error-msg">Enter the employee's full name.</span>
+        </div>
+        <div class="field" data-rules="required,email">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+          <span class="error-msg">Enter a valid email address.</span>
+        </div>
+        <div class="field" data-rules="required,phone">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" required>
+          <span class="error-msg">Enter a valid phone number.</span>
+        </div>
+        <div class="field">
+          <label for="pan">PAN number <span class="hint">(for payroll tax)</span></label>
+          <input id="pan" name="pan" type="text" class="mono" maxlength="10" placeholder="ABCDE1234F">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Role &amp; employment</legend>
+      <div class="field-grid">
+        <div class="field" data-rules="required">
+          <label for="role">Role</label>
+          <select id="role" name="role" required>
+            <option value="">Select role</option>
+            <option>Teacher</option>
+            <option>Software Developer</option>
+            <option>Other</option>
+          </select>
+          <span class="error-msg">Select a role.</span>
+        </div>
+        <div class="field">
+          <label for="department">Department</label>
+          <input id="department" name="department" type="text" placeholder="e.g. Curriculum, Engineering">
+        </div>
+        <div class="field" data-rules="required">
+          <label for="employmentType">Employment type</label>
+          <select id="employmentType" name="employmentType" required>
+            <option value="">Select type</option>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Contract</option>
+          </select>
+          <span class="error-msg">Select an employment type.</span>
+        </div>
+        <div class="field" data-rules="required">
+          <label for="joinDate">Date of joining</label>
+          <input id="joinDate" name="joinDate" type="date" required>
+          <span class="error-msg">Enter the joining date.</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payroll &amp; banking</legend>
+      <div class="field-grid">
+        <div class="field" data-rules="required,nonNegative">
+          <label for="salary">Monthly salary (CTC) <span class="hint">₹</span></label>
+          <input id="salary" name="salary" type="number" min="0" step="1" class="mono" required>
+          <span class="error-msg">Enter a valid salary amount.</span>
+        </div>
+        <div class="field">
+          <label for="bankName">Bank name</label>
+          <input id="bankName" name="bankName" type="text">
+        </div>
+        <div class="field">
+          <label for="accountNumber">Account number</label>
+          <input id="accountNumber" name="accountNumber" type="text" class="mono">
+        </div>
+        <div class="field">
+          <label for="ifsc">IFSC code</label>
+          <input id="ifsc" name="ifsc" type="text" class="mono" maxlength="11">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Address</legend>
+      <div class="field-grid">
+        <div class="field span-2">
+          <label for="address">Street address</label>
+          <textarea id="address" name="address"></textarea>
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" name="city" type="text">
+        </div>
+        <div class="field">
+          <label for="pincode">Pincode</label>
+          <input id="pincode" name="pincode" type="text" class="mono" maxlength="6">
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" id="submitBtn">File employee record</button>
+      <span class="submit-status" id="statusMsg"></span>
+    </div>
+  </form>
+
+  <div class="success-panel" id="successPanel">
+    <h3>Record filed</h3>
+    <p>The employee record has been sent for validation and filing. Their salary receipt will be generated once payroll confirms the entry.</p>
+    <div class="success-stub" id="successRef"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+  const REF = draftRef("EMP");
+  document.getElementById("refTag").textContent = `Draft ref: ${REF}`;
+
+  const rulesMap = {};
+  document.querySelectorAll("[data-rules]").forEach(f => {
+    rulesMap[f.id ? f.id : f.querySelector("input,select,textarea").id] = f.dataset.rules.split(",");
+  });
+
+  const form = document.getElementById("employeeForm");
+  const statusMsg = document.getElementById("statusMsg");
+  const submitBtn = document.getElementById("submitBtn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let allValid = true;
+    document.querySelectorAll("[data-rules]").forEach(fieldEl => {
+      const rules = fieldEl.dataset.rules.split(",");
+      const ok = validateField(fieldEl, rules);
+      if (!ok) allValid = false;
+    });
+    if (!allValid) {
+      statusMsg.textContent = "Please fix the highlighted fields.";
+      statusMsg.className = "submit-status fail";
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.formType = "employee";
+    data.draftRef = REF;
+    data.submittedAt = new Date().toISOString();
+
+    submitBtn.disabled = true;
+    statusMsg.textContent = "Submitting…";
+    statusMsg.className = "submit-status";
+
+    try {
+      await submitToWebhook(data);
+      form.style.display = "none";
+      document.getElementById("successPanel").classList.add("show");
+      document.getElementById("successRef").textContent = `Reference: ${REF}`;
+    } catch (err) {
+      statusMsg.textContent = "Couldn't submit — check your connection and try again.";
+      statusMsg.className = "submit-status fail";
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
