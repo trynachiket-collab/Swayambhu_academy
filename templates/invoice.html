@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+{% include "_base_style.html" %}
+</head>
+<body>
+
+  <div class="doc-head">
+    <div class="org-mark">
+      <div class="org-badge">SA</div>
+      <div>
+        <div class="org-name">Swayambhu Academy</div>
+        <div class="org-sub">Software &amp; Ed-Tech</div>
+      </div>
+    </div>
+    <div>
+      <div class="doc-type">Invoice</div>
+      <div class="doc-meta">{{ recordId or draftRef }}<br>Date: {{ invoiceDate }}</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="block-label">Billed to</div>
+      <div class="block-value">
+        <div class="name">{{ companyName }}</div>
+        <div>Attn: {{ contactPerson }}</div>
+        <div class="muted">{{ billingAddress }}</div>
+        <div class="muted">{{ email }} &middot; {{ phone }}</div>
+        {% if gstin %}<div class="muted">GSTIN: {{ gstin }}</div>{% endif %}
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div class="block-label">Project</div>
+      <div class="block-value">{{ projectName }}</div>
+      <div class="muted" style="margin-top:8px;">Payment terms: {{ paymentTerms }}</div>
+    </div>
+  </div>
+
+  <table class="lines">
+    <thead>
+      <tr><th>Description</th><th class="num">Qty</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.description }}</td>
+        <td class="num">{{ item.qty }}</td>
+        <td class="num">{{ "%.2f"|format(item.rate|float) }}</td>
+        <td class="num">{{ "%.2f"|format(item.amount|float) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="row"><span>Subtotal</span><span>₹{{ "%.2f"|format(subtotal|float) }}</span></div>
+    <div class="row"><span>Discount ({{ discountPct }}%)</span><span>-₹{{ "%.2f"|format(discountAmount|float) }}</span></div>
+    <div class="row"><span>Tax / GST ({{ taxPct }}%)</span><span>+₹{{ "%.2f"|format(taxAmount|float) }}</span></div>
+    <div class="row grand"><span>Total due</span><span>₹{{ "%.2f"|format(grandTotal|float) }}</span></div>
+  </div>
+
+  {% if notes %}
+  <div class="notes-box"><strong>Notes:</strong> {{ notes }}</div>
+  {% endif %}
+
+  <div class="stamp">Filed &amp; Issued</div>
+
+  <div class="footer">Swayambhu Academy &middot; This is a system-generated invoice &middot; Generated {{ generatedAt }}</div>
+
+</body>
+</html>

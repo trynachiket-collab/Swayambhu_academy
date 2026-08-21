@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+{% include "_base_style.html" %}
+</head>
+<body>
+
+  <div class="doc-head">
+    <div class="org-mark">
+      <div class="org-badge">SA</div>
+      <div>
+        <div class="org-name">Swayambhu Academy</div>
+        <div class="org-sub">Software &amp; Ed-Tech</div>
+      </div>
+    </div>
+    <div>
+      <div class="doc-type">Fee Receipt</div>
+      <div class="doc-meta">{{ recordId or draftRef }}<br>Date: {{ purchaseDate }}</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="block-label">Student</div>
+      <div class="block-value">
+        <div class="name">{{ fullName }}</div>
+        <div class="muted">{{ email }} &middot; {{ phone }}</div>
+        {% if address %}<div class="muted">{{ address }}{% if city %}, {{ city }}{% endif %}{% if pincode %} - {{ pincode }}{% endif %}</div>{% endif %}
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div class="block-label">Course</div>
+      <div class="block-value">{{ course }}</div>
+      {% if batch %}<div class="muted" style="margin-top:4px;">{{ batch }}</div>{% endif %}
+      <div class="muted" style="margin-top:8px;">Paid via {{ paymentMode }}</div>
+    </div>
+  </div>
+
+  <table class="lines">
+    <thead><tr><th>Item</th><th class="num">Amount (₹)</th></tr></thead>
+    <tbody>
+      <tr><td>Course fee — {{ course }}</td><td class="num">{{ "%.2f"|format(courseFee|float) }}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="row"><span>Course fee</span><span>₹{{ "%.2f"|format(courseFee|float) }}</span></div>
+    <div class="row"><span>Discount ({{ discount }}%)</span><span>-₹{{ "%.2f"|format(discountAmount|float) }}</span></div>
+    <div class="row"><span>Net fee</span><span>₹{{ "%.2f"|format(netFee|float) }}</span></div>
+    <div class="row"><span>Amount paid</span><span>₹{{ "%.2f"|format(amountPaid|float) }}</span></div>
+    <div class="row grand"><span>Balance due</span><span>₹{{ "%.2f"|format(balanceDue|float) }}</span></div>
+  </div>
+
+  <div class="stamp">{{ "Paid in Full" if (balanceDue|float) == 0 else "Payment Recorded" }}</div>
+
+  <div class="footer">Swayambhu Academy &middot; This is a system-generated receipt &middot; Generated {{ generatedAt }}</div>
+
+</body>
+</html>

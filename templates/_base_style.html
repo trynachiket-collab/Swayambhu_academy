@@ -1,0 +1,64 @@
+<style>
+  @page { size: A4; margin: 28mm 18mm 20mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'DejaVu Sans', Arial, sans-serif;
+    color: #1E2B27;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .doc-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 2px solid #2F6E5B; padding-bottom: 14px; margin-bottom: 22px;
+  }
+  .org-mark { display: flex; align-items: center; gap: 10px; }
+  .org-badge {
+    width: 34px; height: 34px; border-radius: 7px; background: #2F6E5B; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13pt;
+  }
+  .org-name { font-size: 14pt; font-weight: bold; color: #1E2B27; }
+  .org-sub { font-size: 8pt; color: #5A655F; letter-spacing: .05em; text-transform: uppercase; }
+  .doc-type {
+    text-align: right; font-size: 15pt; font-weight: bold; color: #2F6E5B;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .doc-meta { font-size: 8.5pt; color: #5A655F; margin-top: 4px; font-family: monospace; }
+
+  .grid-2 { display: flex; justify-content: space-between; gap: 30px; margin-bottom: 22px; }
+  .block-label {
+    font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #B8862E;
+    font-weight: bold; margin-bottom: 5px;
+  }
+  .block-value { font-size: 10.5pt; }
+  .block-value .name { font-weight: bold; font-size: 11.5pt; }
+  .muted { color: #5A655F; font-size: 9pt; }
+
+  table.lines { width: 100%; border-collapse: collapse; margin: 18px 0; }
+  table.lines th {
+    text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: .05em;
+    color: #5A655F; border-bottom: 1.5px solid #2F6E5B; padding: 6px 6px;
+  }
+  table.lines td { padding: 7px 6px; border-bottom: 1px solid #E3E6D8; font-size: 10pt; }
+  table.lines td.num, table.lines th.num { text-align: right; font-family: monospace; }
+
+  .totals { width: 260px; margin-left: auto; margin-top: 6px; }
+  .totals .row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 10pt; }
+  .totals .row.grand {
+    border-top: 1.5px solid #2F6E5B; margin-top: 4px; padding-top: 8px;
+    font-weight: bold; font-size: 12.5pt; color: #1F4D40; font-family: monospace;
+  }
+
+  .notes-box {
+    margin-top: 24px; padding: 12px 14px; background: #F2F4EC; border-radius: 6px;
+    font-size: 9pt; color: #4B5751;
+  }
+  .footer {
+    margin-top: 34px; padding-top: 12px; border-top: 1px solid #CBCFBC;
+    font-size: 8pt; color: #8A9089; text-align: center;
+  }
+  .stamp {
+    display: inline-block; border: 1.5px solid #B8862E; color: #B8862E;
+    padding: 4px 10px; border-radius: 4px; font-size: 8pt; font-weight: bold;
+    text-transform: uppercase; letter-spacing: .06em; margin-top: 14px;
+  }
+</style>

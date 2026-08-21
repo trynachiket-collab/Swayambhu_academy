@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+{% include "_base_style.html" %}
+</head>
+<body>
+
+  <div class="doc-head">
+    <div class="org-mark">
+      <div class="org-badge">SA</div>
+      <div>
+        <div class="org-name">Swayambhu Academy</div>
+        <div class="org-sub">Software &amp; Ed-Tech</div>
+      </div>
+    </div>
+    <div>
+      <div class="doc-type">Salary Slip</div>
+      <div class="doc-meta">{{ recordId or draftRef }}<br>Pay period: {{ payPeriod }}</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="block-label">Employee</div>
+      <div class="block-value">
+        <div class="name">{{ fullName }}</div>
+        <div class="muted">{{ role }} &middot; {{ department }}</div>
+        <div class="muted">{{ email }} &middot; {{ phone }}</div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div class="block-label">Employment</div>
+      <div class="block-value">{{ employmentType }}</div>
+      <div class="muted" style="margin-top:4px;">Joined {{ joinDate }}</div>
+    </div>
+  </div>
+
+  <table class="lines">
+    <thead><tr><th>Component</th><th class="num">Amount (₹)</th></tr></thead>
+    <tbody>
+      <tr><td>Monthly salary</td><td class="num">{{ "%.2f"|format(salary|float) }}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="row grand"><span>Net pay</span><span>₹{{ "%.2f"|format(salary|float) }}</span></div>
+  </div>
+
+  <div class="notes-box">
+    Paid to {{ bankName }}, A/C ending {{ (accountNumber|string)[-4:] if accountNumber else "—" }} (IFSC {{ ifsc }}).
+  </div>
+
+  <div class="stamp">Processed</div>
+
+  <div class="footer">Swayambhu Academy &middot; This is a system-generated payslip &middot; Generated {{ generatedAt }}</div>
+
+</body>
+</html>
