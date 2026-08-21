@@ -23,6 +23,7 @@ and point n8n's HTTP Request node at the ngrok URL.
 
 from datetime import datetime
 from io import BytesIO
+import json
 
 from fastapi import FastAPI, Request
 from fastapi.responses import StreamingResponse, JSONResponse
@@ -55,12 +56,33 @@ def health():
     return {"status": "ok", "service": "meridian-works-receipt-service"}
 
 
+# @app.post("/generate/vendor-invoice")
+# async def generate_vendor_invoice(request: Request):
+#     data = await request.json()
+#     pdf_bytes = render_pdf("invoice.html", data)
+#     ref = data.get("recordId") or data.get("draftRef") or "invoice"
+#     return pdf_response(pdf_bytes, f"{ref}.pdf")
+
 @app.post("/generate/vendor-invoice")
 async def generate_vendor_invoice(request: Request):
     data = await request.json()
+
+    # Google Sheets / n8n may return items as a JSON string
+    if isinstance(data.get("items"), str):
+        try:
+            data["items"] = json.loads(data["items"])
+        except json.JSONDecodeError:
+            return JSONResponse(
+                status_code=400,
+                content={"error": "Invalid JSON in items field"}
+            )
+
     pdf_bytes = render_pdf("invoice.html", data)
+
     ref = data.get("recordId") or data.get("draftRef") or "invoice"
+
     return pdf_response(pdf_bytes, f"{ref}.pdf")
+
 
 
 @app.post("/generate/student-receipt")
